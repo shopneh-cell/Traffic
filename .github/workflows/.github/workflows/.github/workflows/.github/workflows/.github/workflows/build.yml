@@ -39,7 +39,7 @@ jobs:
       - name: تنظیمات اندروید (حالت‌های مجاز و سطح SDK)
         run: |
           sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 24/' android/variables.gradle
-          sed -i 's#</manifest>#<uses-permission android:name="android.permission.CAMERA"/></manifest>#' android/app/src/main/AndroidManifest.xml
+          sed -i 's#</manifest>#<uses-permission android:name="android.permission.CAMERA"/><uses-permission android:name="android.permission.RECORD_AUDIO"/></manifest>#' android/app/src/main/AndroidManifest.xml
           node fix-android-cleartext.js
       - name: افزونه‌ی پیامک اندروید
         continue-on-error: true
