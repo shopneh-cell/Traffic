@@ -262,6 +262,45 @@ svg.ic{width:20px;height:20px;flex-shrink:0;vertical-align:middle;display:inline
 .iv-paper table{font-size:15px}
 .iv-note{border-radius:10px;padding:10px 14px}
 </style>
+
+<style id="kafe-skin">
+/* ===== کافی‌نت یار: پالت سرمه‌ای و طلایی هماهنگ با ترافیک ===== */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{
+  --bg:#071330; --c:#10264f; --c2:#15306a; --input:rgba(255,255,255,.07);
+  --t:#e8f0ff; --m:#9fb4d9; --l:rgba(120,170,255,.18); --bd:rgba(120,170,255,.28);
+  --p:#2f7bff; --p2:#1f5fe0; --bt:#ffffff; --pl:rgba(47,123,255,.16);
+  --ok:#2ecc8f; --w:#ffc83d; --e:#ff5a6e;
+  --side1:#0b2151; --side2:#143a86; --side-t:#dbe6ff;
+  --k1:rgba(255,90,110,.16); --k2:rgba(46,204,143,.16); --k3:rgba(255,200,61,.16); --k4:rgba(47,123,255,.18);
+  --k5:linear-gradient(135deg,#2f7bff,#6b9bff);
+  --shadow:0 12px 30px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+html,body{background:#071330}
+body{background:radial-gradient(1000px 520px at 85% -10%,#1b4a9c 0%,transparent 60%),linear-gradient(180deg,#071330,#0a1d44 60%,#081633)!important;color:var(--t)}
+.side{background:linear-gradient(180deg,#0b2151,#091a40)!important;border-left:1px solid var(--l)!important;box-shadow:-8px 0 24px rgba(0,0,0,.35)!important}
+.navbtn{border-radius:12px!important;color:#cfe0ff!important}
+.navbtn:hover{background:rgba(255,255,255,.07)!important}
+.navbtn.on,.navbtn.active,.navbtn[aria-current="page"]{background:linear-gradient(180deg,#ffd44d,#f0a800)!important;color:#1a1200!important;font-weight:800}
+.btn{border-radius:14px!important;font-weight:800;background:linear-gradient(135deg,#3b86ff,#1f5fe0)!important;color:#fff!important;border:0!important;box-shadow:0 8px 18px rgba(31,95,224,.35)}
+.btn.out{background:rgba(255,255,255,.04)!important;color:#cfe0ff!important;border:1px solid rgba(160,190,255,.35)!important;box-shadow:none!important}
+input,select,textarea{background:rgba(255,255,255,.07)!important;color:var(--t)!important;border:1px solid var(--bd)!important;border-radius:10px}
+input::placeholder,textarea::placeholder{color:#7f95bd}
+h1,h2,h3,b{color:#f2f6ff}
+small,.m{color:var(--m)}
+/* کاغذ فاکتور همیشه سفید و خوانا می‌ماند تا چاپ درست باشد */
+.iv-paper,.ivpaper,.iv-paper *{color:#111!important}
+.iv-paper,.ivpaper{background:#fff!important}
+
+/* نوار بالای فشرده: همه‌ی بخش‌ها و زیرمنوها در یک ردیف؛ روی ویندوز نوار کناری جای فضا را نمی‌گیرد */
+.kq-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:var(--c);border-bottom:1px solid var(--l)}
+.kq-grp{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:4px 8px;border:1px solid var(--l);border-radius:12px;background:var(--c2)}
+.kq-main{font-weight:800;border:0;background:none;color:var(--t);padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px}
+.kq-sub{border:1px solid var(--l);background:var(--c);color:var(--t);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
+.kq-main:hover,.kq-sub:hover{filter:brightness(1.12)}
+.kq-bar #backLink{position:static!important;top:auto!important;right:auto!important;z-index:auto!important;margin-inline-start:auto;display:inline-block!important;padding:6px 10px!important;border-radius:10px;border:1px solid var(--l)}
+body.kq-desk .side{display:none!important}
+</style>
 </head>
 <body>
 <aside class="side">
@@ -285,11 +324,12 @@ svg.ic{width:20px;height:20px;flex-shrink:0;vertical-align:middle;display:inline
   <button class="tab" data-tab="sites"><span class="ti" data-icon="forms"></span><span class="tt">ثبت‌نام یار<small>سایت‌های پرکاربرد</small></span></button>
 
   <button class="navbtn" onclick="openDeskSettings()"><span class="ti" data-icon="set"></span><span class="tt">تنظیمات کافی‌نت یار<small>پوشه‌ی ذخیره، چاپگر، سایت‌ها</small></span></button>
-  <a id="backLink" href="../index.html" style="display:none;color:var(--side-t);padding:12px 16px;text-decoration:none;font-weight:700">↩ بازگشت به برنامه‌ی ترافیک</a>
+  <a id="backLink" href="../index.html#kafe" style="display:block;color:var(--side-t);padding:12px 16px;text-decoration:none;font-weight:700">↩ بازگشت به برنامه‌ی ترافیک</a>
   <div style="margin-top:auto;font-size:12px;opacity:.85;padding:6px 8px">Ctrl+T : حالت روشن / تیره · F1 : راهنما</div>
 </aside>
 
 <main class="main">
+  <div id="kqBar" class="kq-bar"></div>
   <!-- فرم‌ها -->
   <section id="tab-forms" class="sec" style="display:none"><div class="top"><button class="btn" id="fAddFile">📂 افزودن فایل (عکس / PDF)</button><button class="btn out" id="fNewText">📝 فرم متنی جدید</button><button class="btn out" id="fBack">← بازگشت</button><input id="fSearch" placeholder="جستجوی فرم… (Ctrl+F)" style="width:260px"><span style="flex:1"></span><span class="hint" style="padding:0">فرم‌ها داخل همین برنامه ذخیره می‌شوند</span></div><div class="fwork"><div class="fgrid" id="fGrid"></div><div class="fview" id="fView"><div class="hint">یک فرم را انتخاب کنید</div></div></div><input type="file" id="fFileIn" accept="image/*,application/pdf" hidden><div class="status" id="fStatus">آماده</div></section>
 
@@ -504,7 +544,44 @@ svg.ic{width:20px;height:20px;flex-shrink:0;vertical-align:middle;display:inline
 <script src="invoice.js"></script>
 <script src="sites.js"></script>
 <script src="keys.js"></script>
-<script>if(!window.desk){var bl=document.getElementById("backLink");if(bl)bl.style.display="block"}</script>
+<script>var bl=document.getElementById("backLink");if(bl)bl.style.display="block";</script>
 <script src="retouch.js"></script>
+<script>(function(){var h=location.hash.slice(1);if(h){var b=document.querySelector('[data-group=\"'+h+'\"]');if(b)b.click()}document.addEventListener('keydown',function(e){if(e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.code==='KeyD'&&window.desk){e.preventDefault();var u=new URL('../index.html',location.href).href.split('#')[0];window.open(u+'#newsale-'+Date.now(),'_blank')}});})();</script><script>
+(function(){
+  var LABEL={forms:'فرم‌ها و قراردادها',photo:'عکس یار'};
+  function build(){
+    var bar=document.getElementById('kqBar'), side=document.querySelector('aside.side');
+    if(!bar||!side) return;
+    if(window.desk) document.body.classList.add('kq-desk');
+    bar.innerHTML='';
+    var kids=[].slice.call(side.children);
+    kids.forEach(function(el,i){
+      if(!(el.classList&&el.classList.contains('navbtn')&&el.hasAttribute('data-group'))) return;
+      var grp=document.createElement('div'); grp.className='kq-grp';
+      var t=document.createElement('button'); t.className='kq-main';
+      t.textContent=LABEL[el.getAttribute('data-group')]||(el.textContent||'').trim().slice(0,24);
+      t.onclick=function(){ el.click(); setTimeout(build,0) };
+      grp.appendChild(t);
+      var sub=kids[i+1];
+      if(sub&&sub.classList&&sub.classList.contains('subnav')){
+        [].slice.call(sub.querySelectorAll('.tab')).forEach(function(tb){
+          var b=document.createElement('button'); b.className='kq-sub';
+          b.textContent=(tb.textContent||'').trim();
+          b.onclick=function(){ tb.click() };
+          grp.appendChild(b);
+        });
+      }
+      bar.appendChild(grp);
+    });
+    var s=kids.find(function(x){return x.tagName==='BUTTON'&&!x.hasAttribute('data-group')&&x.getAttribute('onclick')});
+    var st=document.createElement('button'); st.className='kq-main'; st.textContent='⚙️ تنظیمات کافی‌نت یار';
+    st.onclick=function(){ if(s) s.click() };
+    bar.appendChild(st);
+    var bl=document.getElementById('backLink'); if(bl) bar.appendChild(bl);
+  }
+  build();
+  window.kqBarRebuild=build;
+})();
+</script>
 </body>
 </html>
