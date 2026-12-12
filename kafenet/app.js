@@ -271,7 +271,7 @@
     }
     status('در حال نوشتن فایل PDF…');
     var blob = mkpdf(pages, 595, 842);
-    status(await window.saveFiles([{ name: 'scan-' + new Date().toISOString().slice(0, 10) + '.pdf', blob: blob }], dir));
+    status(await window.saveFiles([{ name: 'scan-' + new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19) + '-' + Math.floor(100 + Math.random() * 900) + '.pdf', blob: blob }], dir));
   };
 
   // ---------- PDF (همان سازنده‌ی برنامه‌ی اصلی) ----------

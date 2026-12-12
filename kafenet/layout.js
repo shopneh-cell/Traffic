@@ -329,6 +329,7 @@
     renderList(); renderSize(); renderSettings(); renderInfo(); renderPreview(); syncPassportUi();
   }
   function changed() {
+    L.cache.clear();
     var cur = sig();
     if (lastSig !== null && cur !== lastSig) { UNDO.push(lastSig); if (UNDO.length > 150) UNDO.shift(); }
     lastSig = cur;
@@ -397,7 +398,7 @@
   };
 
   // ---------- خروجی ----------
-  function pdfName() { return 'chidman-' + new Date().toISOString().slice(0, 10) + '.pdf'; }
+  function pdfName() { return 'chidman-' + new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19) + '-' + Math.floor(100 + Math.random() * 900) + '.pdf'; }
   $('lPdf').onclick = async function () {
     if (!L.pages.length) return status('عکسی برای چیدن نیست.');
     var dir = await pickFolder(); if (dir === 'abort') return status('ذخیره لغو شد');

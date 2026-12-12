@@ -546,7 +546,7 @@ body.kq-desk .side{display:none!important}
 <script src="keys.js"></script>
 <script>var bl=document.getElementById("backLink");if(bl)bl.style.display="block";</script>
 <script src="retouch.js"></script>
-<script>(function(){var h=location.hash.slice(1);if(h){var b=document.querySelector('[data-group=\"'+h+'\"]');if(b)b.click()}document.addEventListener('keydown',function(e){if(e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.code==='KeyD'&&window.desk){e.preventDefault();var u=new URL('../index.html',location.href).href.split('#')[0];window.open(u+'#newsale-'+Date.now(),'_blank')}});})();</script><script>
+<script>(function(){var h=location.hash.slice(1),G={forms:'forms',contracts:'forms',scan:'photo',layout:'photo',bg:'photo',retouch:'photo'};if(h==='settings'){var s=document.querySelector('[onclick*="openDeskSettings"]');if(s)s.click()}else if(h.indexOf('tab:')===0){var tk=h.slice(4);if(G[tk]){var g=document.querySelector('[data-group="'+G[tk]+'"]');if(g)g.click()}var tb=document.querySelector('[data-tab="'+tk+'"]');if(tb)tb.click()}else if(h){var b=document.querySelector('[data-group="'+h+'"]');if(b)b.click()}document.addEventListener('keydown',function(e){if(e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.code==='KeyD'&&window.desk){e.preventDefault();var u=new URL('../index.html',location.href).href.split('#')[0];window.open(u+'#newsale-'+Date.now(),'_blank')}});})();</script><script>
 (function(){
   var LABEL={forms:'فرم‌ها و قراردادها',photo:'عکس یار'};
   function build(){
