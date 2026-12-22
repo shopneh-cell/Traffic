@@ -878,7 +878,7 @@ function chatThreads(v){
     e.items.push(m); e.last=Math.max(e.last,m.t);
     if(m.from!=v.id && (m.to==v.id||m.to=='all') && !(m.seenBy||[]).includes(v.id)) e.unread++;
   });
-  return Object.values(map).filter(x=>x.key=='all'||on.has(x.key)||x.key==st.chat)
+  return Object.values(map).filter(x=>x.items.length>0)
     .map(x=>{ if(igHas('mute',x.key)) x.unread=0; return x })
     .sort((a,b)=>(igHas('pin',b.key)?1:0)-(igHas('pin',a.key)?1:0) || b.last-a.last);
 }
@@ -914,13 +914,20 @@ function msgDel(id,forAll){
   save(); render();
 }
 function chatBack(){ st.chat=null; render(); }
+function chatPeople(){
+  const me=meU(), on=onlineSet();
+  return (db.us||[]).filter(u=>u.id!=me.id&&(u.pw||u.h)).map(u=>({id:u.id,n:u.n,on:on.has(u.id)}));
+}
 function chatNew(){
-  const names=chatContacts().map(r=>r.n).concat(isServerMgr()?['📢 همه‌ی کاربران']:[]);
-  form('گفتگوی جدید',[{k:'to',l:'گیرنده',t:'chips',o:names,v:names[0]}],o=>{
-    const r=chatContacts().find(x=>x.n==o.to);
-    st.chat = o.to=='📢 همه‌ی کاربران' ? 'all' : (r?r.id:null);
-    if(!st.chat) return 'گیرنده پیدا نشد';
-    render();
+  const people=chatPeople();
+  const labels=people.map(p=>p.n+(p.on?' 🟢':' ⚪'));
+  if(isServerMgr()) labels.push('📢 همه‌ی کاربران');
+  if(!labels.length) return alert('هنوز کاربری با رمز ثبت نشده است. ابتدا در تنظیمات، کاربر را با رمز بسازید.');
+  form('گفتگوی جدید',[{k:'to',l:'گیرنده (🟢 آنلاین، ⚪ آفلاین — پیام برای آفلاین‌ها هم ذخیره می‌شود)',t:'chips',o:labels,v:labels[0]}],o=>{
+    if(o.to=='📢 همه‌ی کاربران'){ st.chat='all'; mc(); return render() }
+    const p=people[labels.indexOf(o.to)];
+    if(!p) return 'گیرنده پیدا نشد';
+    st.chat=p.id; mc(); render();
   });
 }
 // ---------- صندوق به سبک دایرکت ----------
@@ -1438,7 +1445,7 @@ function igEditSave(id){
 function igFwd(id){
   const m=(db.msg||[]).find(x=>x.id==id); if(!m) return;
   if(m.kind=='preinv') return alert('پیش‌فاکتور قابل فوروارد نیست.');
-  const targets=chatContacts().map(r=>({id:r.id,n:r.n}));
+  const targets=chatPeople().map(r=>({id:r.id,n:r.n}));
   if(isServerMgr()) targets.unshift({id:'all',n:'📢 کانال همگانی'});
   igSheet({title:'فوروارد به…', body:targets.map(x=>`<button class="btn out ig-ab" onclick="igFwdTo('${m.id}','${x.id}')">${esc(x.n)}</button>`).join('')});
 }
@@ -2397,7 +2404,7 @@ function unk(v){ask('این بارکد ثبت نشده است: '+esc(v)+'<br>م�
 function torch(){TOR=!TOR;plug('TrafficScanner').torch({on:!!TOR})}
 document.addEventListener('focusin',e=>{if(CAM&&/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))camOff()});
 // ---------- راه‌اندازی اولیه‌ی سرور (فقط یک‌بار) ----------
-function permList(){ return [...NAV.filter(x=>x[0]!='dash'),['cost','','دیدن بهای تمام‌شده و سود']] }
+function permList(){ return [...NAV.filter(x=>x[0]!='dash'),['kafe','🖥','دسترسی به کافی‌نت یار'],['cost','','دیدن بهای تمام‌شده و سود']] }
 function setupHtml(){
   const boxes=permList().map(([k,i,l])=>`<label class="row" style="padding:6px 0"><span>${i} ${l}</span><input type="checkbox" style="width:auto" data-su="${k}"></label>`).join('');
   return `<div class="card su"><h2 style="margin:4px 0">راه‌اندازی اولیه</h2>`+
